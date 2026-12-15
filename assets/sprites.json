@@ -1,0 +1,27 @@
+{
+  "cart": {
+    "frameWidth": 100,
+    "frameHeight": 56,
+    "endFrame": 3
+  },
+  "elf": {
+    "frameWidth": 37,
+    "frameHeight": 40,
+    "endFrame": 4
+  },
+  "rider": {
+    "frameWidth": 115,
+    "frameHeight": 102,
+    "endFrame": 0
+  },
+  "arm": {
+    "frameWidth": 166,
+    "frameHeight": 56,
+    "endFrame": 0
+  },
+  "santa": {
+    "frameWidth": 143,
+    "frameHeight": 142,
+    "endFrame": 24
+  }
+}
