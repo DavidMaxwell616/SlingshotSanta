@@ -12,7 +12,7 @@ class GameUI {
             if (Number.isFinite(stored)) this.best = Math.max(0, stored);
         } catch {}
         this.showBest();
-        this.muted = true;
+        this.muted = false;
         game.sound.mute = this.muted;
         this.soundButton.onclick = () => this.toggleSound();
         this.showSound();

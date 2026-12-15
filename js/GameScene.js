@@ -88,19 +88,25 @@ class GameScene extends Phaser.Scene {
     }
     if (this.state === 'cart-falling') {
       const bodies = [this.cartFall, ...this.elfFalls, this.flight];
+      let landedThisStep = false;
       for (const body of bodies) {
+        const wasFalling = body.state === 'falling';
         body.step();
+        if (wasFalling && body.state === 'done') landedThisStep = true;
         body.angle = body.state === 'falling' ? body.angle + body.spin : (body === this.cartFall ? 90 : 0);
       }
+      if (landedThisStep) this.sound.play('impact', { volume: .4 });
       this.cartX = this.cartFall.x;
       if (bodies.every(body => body.state === 'done')) {
-        this.sound.play('impact', { volume: .4 });
         this.finish('INTO THE RAVINE!');
       }
     }
     if (this.state === 'flight') {
-      const oldBounce = this.flight.bounces; this.flight.step();
-      if (this.flight.bounces > oldBounce) this.sound.play('impact', { volume: .25 });
+      const oldBounce = this.flight.bounces;
+      const oldState = this.flight.state;
+      this.flight.step();
+      const landed = (oldState === 'flying' || oldState === 'falling') && (this.flight.state === 'sliding' || this.flight.state === 'done');
+      if (this.flight.bounces > oldBounce || landed) this.sound.play('impact', { volume: .4 });
       this.score.setText(this.flight.distance.toFixed(1).padStart(5, '0') + ' m');
       if (this.flight.state === 'done') this.finish(this.flight.y > 500 ? 'INTO THE RAVINE!' : this.flight.distance > 0 ? `SPECIAL DELIVERY! ${this.flight.distance.toFixed(1)} m` : 'SHORT OF THE GAP!');
     }
